@@ -1,0 +1,44 @@
+#!name=汽水音乐去广告 · Carson v1
+#!desc=拦截汽水音乐的广告下发与广告 SDK（字节穿山甲 / 快手联盟 / Google AdMob / Apple 广告归因）。纯域名拦截，不需要 MITM，不改任何业务接口，歌曲播放、登录、推荐流不受影响。
+#!author=伞伞 for Carson
+#!date=2026-11-24
+#!system=ios
+
+# ────────────────────────────────────────────────────────────
+# 设计原则
+#   1. 只拦「广告投放 / 广告素材 / 广告归因」，不碰内容接口
+#   2. 不拦埋点（mon.snssdk.com / mssdk.bytedance.com / polaris.zijieapi.com）
+#      —— 这些是字节全系共用的日志与配置通道，拦了容易连带影响登录、推荐、播放
+#   3. 不碰内容 CDN（p3-luna.douyinpic.com / douyinvod.com / douyinstatic.com）
+#   4. 段位：v1 = 纯 [Rule] 拒绝，无需 HTTPS 解密
+#
+# 已知影响
+#   · 抖音、今日头条的广告也会一起变少（字节全系共用穿山甲）
+#   · 快手联盟域名被拦后，快手 App 内的联盟广告同样受影响
+# ────────────────────────────────────────────────────────────
+
+[Rule]
+
+# ===== 字节广告投放与归因 =====
+DOMAIN,ad.zijieapi.com,REJECT
+DOMAIN,timon.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com,REJECT
+
+# ===== 穿山甲 / 巨量广告 SDK =====
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+
+# ===== 快手广告联盟 =====
+DOMAIN-SUFFIX,adkwai.com,REJECT
+
+# ===== Google AdMob =====
+DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,googleads.g.doubleclick.net,REJECT
+
+# ===== Apple 搜索广告归因 =====
+DOMAIN,ca.iadsdk.apple.com,REJECT
+DOMAIN,api-adservices.apple.com,REJECT
