@@ -1,0 +1,30 @@
+#!name=Reloc 定位锁定（按需开启）
+#!desc=屏蔽 Apple 定位网关 gs-loc，切断 CLNmeaScreener 对 Wi-Fi / 基站的比对依据，让模拟坐标稳定锁定。仅在需要远距离模拟位置时开启；开启期间室内定位、冷启动定位速度、紧急呼叫定位精度会受影响。
+#!author=Carson
+#!system=ios
+#!homepage=https://github.com/Reukix/Reloc/issues/47
+
+# ────────────────────────────────────────────────
+# 来源：Reukix/Reloc Issue #47（作者 binarrii，2026-11-28 22:10）
+# 原始规则为三条，其中 DOMAIN-SUFFIX,ls.apple.com 会连带影响
+# 地图显示与更多系统服务，社区建议拆细，故此处只保留 gs-loc 两条。
+#
+# 原理：
+#   locationd 通过 gs-loc 查询「周边 Wi-Fi 热点库」和「基站数据库」，
+#   CLNmeaScreener 再用这两份数据校验注入坐标是否合理。
+#   屏蔽后系统失去比对依据，远距离坐标不再被判为伪造。
+#
+# 不受影响：地图瓦片、搜索、路线、GPS 硬件、其他 app 网络、通话短信
+# 会受影响：室内/地下定位、冷启动首次定位速度、查找我的精度、
+#           紧急呼叫（110/120）的位置上报精度
+# ────────────────────────────────────────────────
+
+[Rule]
+
+# Apple 定位服务网关（Wi-Fi / 基站定位数据库中转）
+DOMAIN,gs-loc.apple.com,REJECT
+DOMAIN,gs-loc-cn.apple.com,REJECT
+
+# 同时覆盖子域名，防止走 edge / 分片节点绕过
+DOMAIN-SUFFIX,gs-loc.apple.com,REJECT
+DOMAIN-SUFFIX,gs-loc-cn.apple.com,REJECT
