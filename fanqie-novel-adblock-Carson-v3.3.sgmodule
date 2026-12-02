@@ -1,8 +1,8 @@
-#!name=番茄小说去广告 · Carson v3.3（广告时段实测补漏）
+#!name=番茄小说去广告 · Carson v3.4（激励视频+三变体补漏）
 #!desc=专拦「看几页跳视频、等 30 秒才能翻页」这类激励视频与章末广告。核心是掐断穿山甲 get_ads 接口 + 广告配置下发。抖音商城、直播间商品、小火人、分享口令不受影响（那些走 ecombd/jinritemai，本模块完全不碰）。
 #!author=伞伞 for Carson
 #!system=ios
-#!date=2026-11-17
+#!date=2026-12-02
 #!homepage=https://github.com/zqzess/rule_for_quantumultX
 
 # ────────────────────────────────────────────────────────────
@@ -56,7 +56,12 @@ DOMAIN-SUFFIX,searchpstatp.com,REJECT
 #   精确列出 ads5-normal 的 -lf/-hl 变体（category-ads-all 只覆盖了 -hl 和裸域，-lf 漏了）
 DOMAIN,ads5-normal-lf.zijieapi.com,REJECT
 DOMAIN,ads5-normal-hl.zijieapi.com,REJECT
+# v3.4（2026-12-02 Antigravity-Desktop）：移除全局 category-ads-all 后实测补漏
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+DOMAIN,lf-reward-video.bytedcdn.com,REJECT
+DOMAIN,hl-reward-video.bytedcdn.com,REJECT
 # ═══ 四、广告素材签名包（ad-sign / ad-nhs-pos 精确子域）═══
+DOMAIN,p3-ad-sign.byteimg.com,REJECT
 DOMAIN,p6-ad-sign.byteimg.com,REJECT
 DOMAIN,p9-ad-sign.byteimg.com,REJECT
 DOMAIN,lf-ad-nhs-pos.byteimg.com,REJECT
