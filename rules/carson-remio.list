@@ -1,0 +1,6 @@
+DOMAIN-SUFFIX,remio.net
+DOMAIN-SUFFIX,turn.cloudflare.com
+DOMAIN-SUFFIX,stun.cloudflare.com
+DOMAIN-SUFFIX,stun.l.google.com
+IP-CIDR,137.131.48.53/32,no-resolve
+IP-CIDR,104.30.128.0/19,no-resolve
