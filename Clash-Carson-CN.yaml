@@ -746,8 +746,8 @@ rules:
 - "RULE-SET,playstation,\U0001F3AE 游戏平台"
 - "RULE-SET,nintendo,\U0001F3AE 游戏平台"
 - "RULE-SET,blizzard,\U0001F3AE 游戏平台"
-- "RULE-SET,bilibili,\U0001F4FD 哔哩哔哩"
 - "RULE-SET,carson-proxy,\U0001F680 策略选择"
+- "RULE-SET,bilibili,\U0001F4FD 哔哩哔哩"
 - RULE-SET,cn,DIRECT
 - GEOIP,CN,DIRECT
 - "MATCH,\U0001F680 策略选择"
