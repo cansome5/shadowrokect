@@ -1,0 +1,964 @@
+# Clash / Mihomo 完整精细规则方案 [v20261226-1 · AI版 · 1:1 对齐小火箭]
+# 说明：本文件为纯规则与策略组方案（零机场节点明文、零私钥、零 REJECT），配合订阅节点来源使用。
+# CN/AI 唯一差异：14 条 Apple / Siri / iCloud 规则（CN 直连 vs AI 走 🍎 Apple AI）。
+
+mode: rule
+ipv6: false
+allow-lan: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    '+.ts.net': '100.100.100.100'
+  fake-ip-filter:
+    - "+.lan"
+    - "+.local"
+    - "+.ts.net"
+    - "+.tailscale.com"
+    - "+.unknowntec.com"
+    - "guzzoni.apple.com"
+    - "+.guzzoni.apple.com"
+    - "+.siri.apple.com"
+    - "dejavu.apple.com"
+    - "sequoia.apple.com"
+    - "+.smoot.apple.com"
+    - "+.push.apple.com"
+    - "+.push.apple.com.cn"
+
+proxy-groups:
+  - name: "🚀 策略选择"
+    type: select
+    proxies:
+      - "🇸🇬 新加坡节点"
+      - "♻️ ALL"
+      - "🇭🇰 香港节点"
+      - "🇯🇵 日本节点"
+      - "🇺🇸 美国节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "♻️ ALL"
+    type: url-test
+    include-all: true
+    exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    tolerance: 100
+    lazy: true
+  - name: "🤖️ 人工智能"
+    type: select
+    proxies:
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇺🇸 美国节点"
+      - "🇬🇧 英国节点"
+      - "🇩🇪 德国"
+      - "🇨🇦 加拿大"
+      - "🚀 策略选择"
+  - name: "📹 YouTube"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "🎥 Netflix"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "🎬 Disney+"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "🎻 Spotify"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "🎵 TikTok"
+    type: select
+    proxies:
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+      - "🚀 策略选择"
+  - name: "📺 HBO"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+  - name: "🎮 Twitch"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+  - name: "📲 Telegram"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "📄 Twitter"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "👤 Facebook"
+    type: select
+    proxies:
+      - "🇸🇬 新加坡节点"
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "📸 Instagram"
+    type: select
+    proxies:
+      - "🇸🇬 新加坡节点"
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "💬 WhatsApp"
+    type: select
+    proxies:
+      - "🇸🇬 新加坡节点"
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "📖 Reddit"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "🐦 Discord"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "💼 LinkedIn"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+  - name: "📌 Pinterest"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+  - name: "🔒 Signal"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+  - name: "💚 LINE"
+    type: select
+    proxies:
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+  - name: "🍎 苹果服务"
+    type: select
+    proxies:
+      - "🌐 全球直连"
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "Ⓜ️ 微软服务"
+    type: select
+    proxies:
+      - "🌐 全球直连"
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "🎮 游戏平台"
+    type: select
+    proxies:
+      - "🌐 全球直连"
+      - "🚀 策略选择"
+      - "🇭🇰 香港节点"
+      - "🇺🇸 美国节点"
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇬🇧 英国节点"
+      - "🇰🇷 韩国节点"
+  - name: "📽 哔哩哔哩"
+    type: select
+    proxies:
+      - "🌐 全球直连"
+      - "🇭🇰 香港节点"
+      - "🇨🇳 台湾节点"
+  - name: "🍎 Apple AI"
+    type: select
+    proxies:
+      - "🇺🇸 美国节点"
+      - "🇬🇧 英国节点"
+      - "🇩🇪 德国"
+      - "🇨🇦 加拿大"
+      - "🚀 策略选择"
+  - name: "🔷 Gemini"
+    type: select
+    proxies:
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇨🇳 台湾节点"
+      - "🇺🇸 美国节点"
+      - "🤖️ 人工智能"
+      - "🚀 策略选择"
+  - name: "🐙 GitHub"
+    type: select
+    proxies:
+      - "🇯🇵 日本节点"
+      - "🇸🇬 新加坡节点"
+      - "🇺🇸 美国节点"
+      - "🇭🇰 香港节点"
+      - "🇨🇳 台湾节点"
+      - "🇰🇷 韩国节点"
+      - "🚀 策略选择"
+  - name: "📸 Meta AI"
+    type: select
+    proxies:
+      - "🇸🇬 新加坡节点"
+      - "🇯🇵 日本节点"
+      - "🇺🇸 美国节点"
+      - "🇨🇳 台湾节点"
+      - "🤖️ 人工智能"
+      - "🚀 策略选择"
+  - name: "🖥️ Remio"
+    type: select
+    proxies:
+      - "🇺🇸 美国节点"
+      - "🇯🇵 日本节点"
+      - "🇸🇬 新加坡节点"
+      - "🚀 策略选择"
+      - "🌐 全球直连"
+  - name: "🇭🇰 香港节点"
+    type: url-test
+    include-all: true
+    filter: "(?i)港|HK|Hong"
+    exclude-filter: "(?i)台湾|日本|新加坡|美国|韩国|狮城|南朝鲜|US|SG|JP|KR|TW|台灣|美國|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    tolerance: 100
+    lazy: true
+  - name: "🇨🇳 台湾节点"
+    type: url-test
+    include-all: true
+    filter: "(?i)台|TW|Taiwan"
+    exclude-filter: "(?i)港|日|韩|新|美|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    tolerance: 100
+    lazy: true
+  - name: "🇺🇸 美国节点"
+    type: url-test
+    include-all: true
+    filter: "(?i)美国|美國|US|洛杉矶|西雅图|States|American"
+    exclude-filter: "(?i)香港|台湾|日本|新加坡|韩国|狮城|南朝鲜|SG|JP|KR|HK|TW|台灣|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    tolerance: 100
+    lazy: true
+  - name: "🇰🇷 韩国节点"
+    type: url-test
+    include-all: true
+    filter: "(?i)KR|Korea|KOR|首尔|韩|韓"
+    exclude-filter: "(?i)香港|台湾|新加坡|美国|狮城|南朝鲜|US|SG|HK|TW|台灣|美國|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    tolerance: 100
+    lazy: true
+  - name: "🇬🇧 英国节点"
+    type: url-test
+    include-all: true
+    filter: "(?i)🇬🇧|英国|UK|伦敦|英格兰|伯明翰|泰恩河畔纽卡斯尔|利兹|爱丁堡|格拉斯哥|苏格兰"
+    exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    tolerance: 100
+    lazy: true
+  - name: "🇯🇵 日本节点"
+    type: url-test
+    include-all: true
+    filter: "(?i)日本|JP|Japan"
+    exclude-filter: "(?i)香港|台湾|新加坡|美国|韩国|狮城|南朝鲜|US|SG|KR|HK|TW|台灣|美國|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    tolerance: 100
+    lazy: true
+  - name: "🇸🇬 新加坡节点"
+    type: fallback
+    include-all: true
+    filter: "(?i)新加坡|狮城|SG|Singapore"
+    exclude-filter: "(?i)香港|台湾|日本|美国|韩国|南朝鲜|US|JP|KR|HK|TW|台灣|美國|韓國|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    lazy: true
+  - name: "🇩🇪 德国"
+    type: url-test
+    include-all: true
+    filter: "(?i)🇩🇪|德国|DEU|DE|柏林|慕尼黑|汉堡|科隆|Germany"
+    exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    tolerance: 100
+    lazy: true
+  - name: "🇨🇦 加拿大"
+    type: url-test
+    include-all: true
+    filter: "(?i)🇨🇦|加拿大|CA|渥太华"
+    exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
+    timeout: 5000
+    tolerance: 100
+    lazy: true
+  - name: "🌐 全球直连"
+    type: select
+    proxies:
+      - "DIRECT"
+
+rule-providers:
+  "private":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/private.list
+    interval: 86400
+  "google-gemini":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google-gemini.list
+    interval: 86400
+  "github-copilot":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/github-copilot.list
+    interval: 86400
+  "category-ai-!cn":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/category-ai-!cn.list
+    interval: 86400
+  "youtube":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/youtube.list
+    interval: 86400
+  "netflix":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/netflix.list
+    interval: 86400
+  "disney":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/disney.list
+    interval: 86400
+  "hbo":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/hbo.list
+    interval: 86400
+  "spotify":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/spotify.list
+    interval: 86400
+  "tiktok":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/tiktok.list
+    interval: 86400
+  "twitch":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/twitch.list
+    interval: 86400
+  "telegram":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/telegram.list
+    interval: 86400
+  "twitter":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/twitter.list
+    interval: 86400
+  "facebook":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/facebook.list
+    interval: 86400
+  "instagram":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/instagram.list
+    interval: 86400
+  "whatsapp":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/whatsapp.list
+    interval: 86400
+  "meta":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/meta.list
+    interval: 86400
+  "pinterest":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/pinterest.list
+    interval: 86400
+  "reddit":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/reddit.list
+    interval: 86400
+  "discord":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/discord.list
+    interval: 86400
+  "linkedin":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/linkedin.list
+    interval: 86400
+  "signal":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/signal.list
+    interval: 86400
+  "line":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/line.list
+    interval: 86400
+  "google":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/google.list
+    interval: 86400
+  "github":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/github.list
+    interval: 86400
+  "microsoft":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/microsoft.list
+    interval: 86400
+  "apple":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/apple.list
+    interval: 86400
+  "steam":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/steam.list
+    interval: 86400
+  "playstation":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/playstation.list
+    interval: 86400
+  "nintendo":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/nintendo.list
+    interval: 86400
+  "blizzard":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/blizzard.list
+    interval: 86400
+  "bilibili":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/bilibili.list
+    interval: 86400
+  "cn":
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/cn.list
+    interval: 86400
+
+rules:
+  - "DOMAIN-SUFFIX,ts.net,🌐 全球直连"
+  - "IP-CIDR,100.64.0.0/10,🌐 全球直连,no-resolve"
+  - "DOMAIN-SUFFIX,remio.net,🖥️ Remio"
+  - "DOMAIN-SUFFIX,turn.cloudflare.com,🖥️ Remio"
+  - "DOMAIN-SUFFIX,stun.cloudflare.com,🖥️ Remio"
+  - "DOMAIN-SUFFIX,stun.l.google.com,🖥️ Remio"
+  - "IP-CIDR,137.131.48.53/32,🖥️ Remio,no-resolve"
+  - "IP-CIDR,104.30.128.0/19,🖥️ Remio,no-resolve"
+  - "RULE-SET,private,DIRECT"
+  - "DOMAIN-SUFFIX,cmpassport.com,DIRECT"
+  - "DOMAIN-SUFFIX,10086.cn,DIRECT"
+  - "DOMAIN-SUFFIX,10010.com,DIRECT"
+  - "DOMAIN-SUFFIX,wo.cn,DIRECT"
+  - "DOMAIN-SUFFIX,189.cn,DIRECT"
+  - "DOMAIN-SUFFIX,jpush.cn,DIRECT"
+  - "DOMAIN-SUFFIX,stun.chat.bilibili.com,🚀 策略选择"
+  - "DOMAIN,guzzoni.apple.com,🍎 Apple AI"
+  - "DOMAIN-SUFFIX,smoot.apple.com,🍎 Apple AI"
+  - "DOMAIN,api-siri-prod.apple.com,🍎 Apple AI"
+  - "DOMAIN,seed.siri.apple.com,🍎 Apple AI"
+  - "DOMAIN,apple-relay.apple.com,🌐 全球直连"
+  - "DOMAIN,apple-relay.cloudflare.com,🌐 全球直连"
+  - "DOMAIN,apple-relay.fastly-edge.com,🌐 全球直连"
+  - "DOMAIN,cp4.cloudflare.com,🌐 全球直连"
+  - "DOMAIN,apple-relay.mask.apple-dns.net,🌐 全球直连"
+  - "DOMAIN,mask-api.icloud.com,🌐 全球直连"
+  - "DOMAIN,mask-api.fe2.apple-dns.net,🌐 全球直连"
+  - "DOMAIN,mask-api.fe.apple-dns.net,🌐 全球直连"
+  - "DOMAIN,apple-relay.akamaized.net,🌐 全球直连"
+  - "DOMAIN,apple-carry-relay.cloudflare.com,🌐 全球直连"
+  - "DOMAIN,gspe1-ssl.ls.apple.com,🍎 Apple AI"
+  - "DOMAIN,gateway.icloud.com,🍎 Apple AI"
+  - "DOMAIN,probe.icloud.com,🍎 Apple AI"
+  - "DOMAIN,metrics.icloud.com,🍎 Apple AI"
+  - "DOMAIN,wps.apple.com,🍎 Apple AI"
+  - "DOMAIN-SUFFIX,mask.icloud.com,🌐 全球直连"
+  - "DOMAIN-SUFFIX,mask-h2.icloud.com,🌐 全球直连"
+  - "DOMAIN-SUFFIX,ls.apple.com,🍎 Apple AI"
+  - "DOMAIN-SUFFIX,apps.mzstatic.com,🍎 Apple AI"
+  - "DOMAIN,mask.apple-dns.net,🌐 全球直连"
+  - "DOMAIN,mask-t.apple-dns.net,🌐 全球直连"
+  - "DOMAIN-SUFFIX,apple-dns.net,🍎 Apple AI"
+  - "DOMAIN-SUFFIX,push.apple.com,🍎 Apple AI"
+  - "DOMAIN-SUFFIX,siri.apple.com,🍎 Apple AI"
+  - "DOMAIN-KEYWORD,apple-relay,🌐 全球直连"
+  - "DOMAIN-SUFFIX,gemini.google.com,🔷 Gemini"
+  - "DOMAIN-SUFFIX,generativelanguage.googleapis.com,🔷 Gemini"
+  - "DOMAIN,aistudio.google.com,🔷 Gemini"
+  - "DOMAIN,alkalimakersuite-pa.clients6.google.com,🔷 Gemini"
+  - "DOMAIN-SUFFIX,deepmind.google,🔷 Gemini"
+  - "DOMAIN-SUFFIX,deepmind.com,🔷 Gemini"
+  - "DOMAIN,bard.google.com,🔷 Gemini"
+  - "RULE-SET,google-gemini,🔷 Gemini"
+  - "DOMAIN-SUFFIX,ai.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,chatgpt.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,openai.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,oaistatic.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,oaiusercontent.com,🤖️ 人工智能"
+  - "DOMAIN,chat.openai.com.cdn.cloudflare.net,🤖️ 人工智能"
+  - "DOMAIN,openai-api.arkoselabs.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,client-api.arkoselabs.com,🤖️ 人工智能"
+  - "DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,🤖️ 人工智能"
+  - "DOMAIN,openaicomproductionae4b.blob.core.windows.net,🤖️ 人工智能"
+  - "DOMAIN,production-openaicom-storage.azureedge.net,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,openaiapi-site.azureedge.net,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,openaicom.imgix.net,🤖️ 人工智能"
+  - "DOMAIN-KEYWORD,openai,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,chatgpt.livekit.cloud,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,host.livekit.cloud,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,turn.livekit.cloud,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,api.statsig.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,events.statsigapi.net,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,featuregates.org,🤖️ 人工智能"
+  - "DOMAIN,browser-intake-datadoghq.com,🤖️ 人工智能"
+  - "DOMAIN,o33249.ingest.sentry.io,🤖️ 人工智能"
+  - "DOMAIN,static.cloudflareinsights.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,auth0.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,challenges.cloudflare.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,cdn.cloudflare.net,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,intercom.io,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,intercomcdn.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,launchdarkly.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,segment.io,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,algolia.net,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,observeit.net,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,identrust.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,stripe.com,🤖️ 人工智能"
+  - "IP-CIDR,24.199.123.28/32,🤖️ 人工智能,no-resolve"
+  - "IP-CIDR,45.76.214.191/32,🤖️ 人工智能,no-resolve"
+  - "IP-CIDR,64.23.132.171/32,🤖️ 人工智能,no-resolve"
+  - "IP-CIDR,143.198.200.27/32,🤖️ 人工智能,no-resolve"
+  - "IP-CIDR,159.89.204.203/32,🤖️ 人工智能,no-resolve"
+  - "DOMAIN-SUFFIX,anthropic.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claude.ai,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claudeusercontent.com,🤖️ 人工智能"
+  - "DOMAIN,servd-anthropic-website.b-cdn.net,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claude.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claudemcpclient.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claudemcpcontent.com,🤖️ 人工智能"
+  - "DOMAIN,anthropic.auth0.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,clau.de,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claude.site,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claude.new,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claude.app,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claude.dev,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claudepages.dev,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claudestudio.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,claudeacademy.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,chatbotclaude.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,anthropic.team,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,ant.dev,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,antspace.dev,🤖️ 人工智能"
+  - "DOMAIN,anthropic-com.ghost.io,🤖️ 人工智能"
+  - "DOMAIN,o1158394.ingest.us.sentry.io,🤖️ 人工智能"
+  - "DOMAIN,o1158394.ingest.sentry.io,🤖️ 人工智能"
+  - "DOMAIN,browser-intake-us5-datadoghq.com,🤖️ 人工智能"
+  - "DOMAIN,http-intake.logs.us5.datadoghq.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,siftscience.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,sift.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,statsigapi.net,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,statsig.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,featureassets.org,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,prodregistryv2.org,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,intercomassets.com,🤖️ 人工智能"
+  - "DOMAIN,cdn.usefathom.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,withpersona.com,🤖️ 人工智能"
+  - "IP-CIDR,160.79.104.0/21,🤖️ 人工智能,no-resolve"
+  - "IP-CIDR6,2607:6bc0::/32,🤖️ 人工智能,no-resolve"
+  - "DOMAIN,copilot.microsoft.com,🤖️ 人工智能"
+  - "DOMAIN,copilot.bing.com,🤖️ 人工智能"
+  - "DOMAIN,sydney.bing.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,edgeservices.bing.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,perplexity.ai,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,pplx.ai,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,grok.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,x.ai,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,character.ai,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,c.ai,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,suno.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,suno.ai,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,runwayml.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,runway.com,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,stability.ai,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,ideogram.ai,🤖️ 人工智能"
+  - "RULE-SET,github-copilot,🤖️ 人工智能"
+  - "DOMAIN-SUFFIX,meta.ai,📸 Meta AI"
+  - "DOMAIN-SUFFIX,meta.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,metaaiusercontent.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,metaaivm.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,llama.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,muse.ai,📸 Meta AI"
+  - "DOMAIN-SUFFIX,atmeta.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,vibes.ai,📸 Meta AI"
+  - "DOMAIN-SUFFIX,threads.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,threads.net,📸 Meta AI"
+  - "DOMAIN-SUFFIX,oculus.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,oculuscdn.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,oculusvr.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,ocul.us,📸 Meta AI"
+  - "DOMAIN,meta-ohttp-config-prod.fastly-edge.com,📸 Meta AI"
+  - "DOMAIN-SUFFIX,m.me,👤 Facebook"
+  - "DOMAIN-SUFFIX,fbmessenger.com,👤 Facebook"
+  - "DOMAIN-SUFFIX,facebookconnect.com,👤 Facebook"
+  - "DOMAIN-SUFFIX,accountkit.com,👤 Facebook"
+  - "DOMAIN-SUFFIX,fbsbx.com,👤 Facebook"
+  - "DOMAIN-SUFFIX,messenger.com,👤 Facebook"
+  - "DOMAIN-SUFFIX,unknowntec.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,revenuecat.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,zimperium.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,bochk.com,DIRECT"
+  - "DOMAIN-SUFFIX,etdsinfo.com,DIRECT"
+  - "DOMAIN-SUFFIX,we-stats.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,webpubsub.azure.com,🤖️ 人工智能"
+  - "RULE-SET,category-ai-!cn,🤖️ 人工智能"
+  - "RULE-SET,youtube,📹 YouTube"
+  - "RULE-SET,netflix,🎥 Netflix"
+  - "RULE-SET,disney,🎬 Disney+"
+  - "DOMAIN-SUFFIX,max.com,📺 HBO"
+  - "DOMAIN-SUFFIX,hbomax.com,📺 HBO"
+  - "RULE-SET,hbo,📺 HBO"
+  - "RULE-SET,spotify,🎻 Spotify"
+  - "DOMAIN-SUFFIX,pinedrama.com,🎵 TikTok"
+  - "DOMAIN-KEYWORD,pinedrama,🎵 TikTok"
+  - "DOMAIN,shortdrama.tiktok.com,🎵 TikTok"
+  - "DOMAIN-SUFFIX,tiktokv.us,🎵 TikTok"
+  - "DOMAIN-SUFFIX,ibyteimg.com,🎵 TikTok"
+  - "DOMAIN-SUFFIX,capcut.com,🎵 TikTok"
+  - "RULE-SET,tiktok,🎵 TikTok"
+  - "RULE-SET,twitch,🎮 Twitch"
+  - "RULE-SET,telegram,📲 Telegram"
+  - "RULE-SET,twitter,📄 Twitter"
+  - "RULE-SET,facebook,👤 Facebook"
+  - "RULE-SET,instagram,📸 Instagram"
+  - "RULE-SET,whatsapp,💬 WhatsApp"
+  - "RULE-SET,meta,📸 Meta AI"
+  - "RULE-SET,pinterest,📌 Pinterest"
+  - "RULE-SET,reddit,📖 Reddit"
+  - "RULE-SET,discord,🐦 Discord"
+  - "RULE-SET,linkedin,💼 LinkedIn"
+  - "RULE-SET,signal,🔒 Signal"
+  - "RULE-SET,line,💚 LINE"
+  - "RULE-SET,google,🚀 策略选择"
+  - "RULE-SET,github,🐙 GitHub"
+  - "RULE-SET,microsoft,Ⓜ️ 微软服务"
+  - "RULE-SET,apple,🍎 苹果服务"
+  - "DOMAIN-SUFFIX,steamcontent.com,DIRECT"
+  - "DOMAIN-SUFFIX,steamstatic.com,DIRECT"
+  - "DOMAIN-SUFFIX,steamusercontent.com,DIRECT"
+  - "DOMAIN,steamcdn-a.akamaihd.net,DIRECT"
+  - "RULE-SET,steam,🎮 游戏平台"
+  - "RULE-SET,playstation,🎮 游戏平台"
+  - "RULE-SET,nintendo,🎮 游戏平台"
+  - "RULE-SET,blizzard,🎮 游戏平台"
+  - "RULE-SET,bilibili,📽 哔哩哔哩"
+  - "DOMAIN-SUFFIX,10jqka.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,10jqka.com,DIRECT"
+  - "DOMAIN-SUFFIX,hexin.cn,DIRECT"
+  - "DOMAIN-SUFFIX,hexin.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,iwencai.com,DIRECT"
+  - "DOMAIN-SUFFIX,iwencai.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,ths123.com,DIRECT"
+  - "DOMAIN-SUFFIX,123ths.com,DIRECT"
+  - "DOMAIN-SUFFIX,5thspace.net,DIRECT"
+  - "DOMAIN-SUFFIX,myhexin.com,DIRECT"
+  - "DOMAIN-SUFFIX,hexinlive.com,DIRECT"
+  - "DOMAIN-SUFFIX,tonghuashun.com,DIRECT"
+  - "DOMAIN-SUFFIX,jin10.com,DIRECT"
+  - "DOMAIN-SUFFIX,jin10x.com,DIRECT"
+  - "DOMAIN-SUFFIX,jin10data.com,DIRECT"
+  - "DOMAIN-SUFFIX,gold10.com,DIRECT"
+  - "DOMAIN-SUFFIX,eastmoney.com,DIRECT"
+  - "DOMAIN-SUFFIX,dfcfw.com,DIRECT"
+  - "DOMAIN-SUFFIX,guba.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,1234567.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,xueqiu.com,DIRECT"
+  - "DOMAIN-SUFFIX,danjuanfunds.com,DIRECT"
+  - "DOMAIN-SUFFIX,imedao.com,DIRECT"
+  - "DOMAIN-SUFFIX,shfe.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,dce.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,czce.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,cffex.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,ine.cn,DIRECT"
+  - "DOMAIN-SUFFIX,gfex.com.cn,DIRECT"
+  - "DOMAIN-SUFFIX,tigerbrokers.com,DIRECT"
+  - "DOMAIN-SUFFIX,itiger.com,DIRECT"
+  - "DOMAIN-SUFFIX,futunn.com,DIRECT"
+  - "DOMAIN-SUFFIX,futuhk.com,DIRECT"
+  - "DOMAIN-SUFFIX,futu5.com,DIRECT"
+  - "DOMAIN-SUFFIX,paypal.com,DIRECT"
+  - "DOMAIN-SUFFIX,paypalobjects.com,DIRECT"
+  - "IP-CIDR,17.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR6,2620:149::/32,DIRECT,no-resolve"
+  - "IP-CIDR6,2403:300::/32,DIRECT,no-resolve"
+  - "IP-CIDR6,2a01:b740::/32,DIRECT,no-resolve"
+  - "DOMAIN-SUFFIX,akadns.net,DIRECT"
+  - "DOMAIN,download.jetbrains.com,DIRECT"
+  - "DOMAIN,officecdn-microsoft-com.akamaized.net,DIRECT"
+  - "DOMAIN-SUFFIX,snssdk.com,DIRECT"
+  - "DOMAIN-SUFFIX,v2ex.com,🚀 策略选择"
+  - "IP-CIDR,91.108.4.0/22,📲 Telegram,no-resolve"
+  - "IP-CIDR,91.108.8.0/22,📲 Telegram,no-resolve"
+  - "IP-CIDR,91.108.12.0/22,📲 Telegram,no-resolve"
+  - "IP-CIDR,91.108.16.0/22,📲 Telegram,no-resolve"
+  - "IP-CIDR,91.108.56.0/22,📲 Telegram,no-resolve"
+  - "IP-CIDR,109.239.140.0/24,📲 Telegram,no-resolve"
+  - "IP-CIDR,149.154.160.0/20,📲 Telegram,no-resolve"
+  - "IP-CIDR6,2001:b28:f23d::/48,📲 Telegram,no-resolve"
+  - "IP-CIDR6,2001:b28:f23f::/48,📲 Telegram,no-resolve"
+  - "IP-CIDR6,2001:67c:4e8::/48,📲 Telegram,no-resolve"
+  - "DOMAIN-SUFFIX,moomoo.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,moomooequity.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,moomootrustee.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,futuau.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,futuesop.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,futufin.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,futuhn.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,futuniuniu.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,futustatic.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,fututrade.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,fututrustee.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,longbridgeapp.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,longbridgehk.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,lbkrs.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,lbctrl.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,tigerbrokers.net,🚀 策略选择"
+  - "DOMAIN-SUFFIX,tigerfintech.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,tigerbbs.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,itigergrowth.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,itigergrowtha.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,itigerup.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,laohu8.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,xiaohu8.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,igkbroker.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,wbrks.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,binancezh.kim,🚀 策略选择"
+  - "DOMAIN-SUFFIX,binancezh.link,🚀 策略选择"
+  - "DOMAIN-SUFFIX,oklink.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,hotcoin.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,alibabacloud.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,alicloud.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,sci-hub.ee,🚀 策略选择"
+  - "DOMAIN-SUFFIX,acs.org,🚀 策略选择"
+  - "DOMAIN,rsshub.henry.wang,🚀 策略选择"
+  - "DOMAIN,gitlab-assets.oss-cn-hongkong.aliyuncs.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,mypikpak.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,mypikpak.net,🚀 策略选择"
+  - "DOMAIN-SUFFIX,pikpak.me,🚀 策略选择"
+  - "DOMAIN-SUFFIX,pikpakdrive.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,webnovel.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,hoyoverse.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,hoyo.link,🚀 策略选择"
+  - "DOMAIN-SUFFIX,genshinimpact.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,honkaiimpact3.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,honkaistarrail.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,zenlesszonezero.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,yostar.net,🚀 策略选择"
+  - "DOMAIN-SUFFIX,nikke-en.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,nikke-jp.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,nikke-kr.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,nikke-sea.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,n0vadesktop.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,maa.plus,🚀 策略选择"
+  - "DOMAIN-SUFFIX,prts.plus,🚀 策略选择"
+  - "DOMAIN-SUFFIX,inshotapp.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,joox.com,🚀 策略选择"
+  - "DOMAIN-SUFFIX,galaxyappstore.com,🚀 策略选择"
+  - "RULE-SET,cn,DIRECT"
+  - "GEOIP,CN,DIRECT"
+  - "MATCH,🚀 策略选择"
