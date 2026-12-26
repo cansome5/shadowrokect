@@ -1,5 +1,6 @@
-# Clash / Mihomo 全托管精细规则方案 [v20261226-2 · CN版 · 44 rule-providers]
-# 11 个 carson-*.list（294 条自定义精分规则）+ 33 个 MetaCubeX 上游规则集，全部每 24h 自动热更新。
+# Clash / Mihomo 全托管精细规则方案 [v20261226-3 · CN版 · 45 rule-providers · 原生 Tailscale 组]
+# 12 个 carson-*.list（294 条自定义精分规则）+ 33 个 MetaCubeX 上游规则集，全部每 24h 自动热更新。
+# 🪢 Tailscale 组：Mac 选 DIRECT（走官方 App），iPhone 可挂自建 type: tailscale 节点免切 VPN。
 # CN/AI 唯一差异：carson-apple-siri 指向 🌐 全球直连（CN）或 🍎 Apple AI（AI）。
 mode: rule
 ipv6: false
@@ -22,12 +23,9 @@ dns:
   proxy-server-nameserver:
   - https://dns.alidns.com/dns-query
   - https://doh.pub/dns-query
-  nameserver-policy:
-    "+.ts.net": 100.100.100.100
   fake-ip-filter:
   - "+.lan"
   - "+.local"
-  - "+.ts.net"
   - "+.tailscale.com"
   - "+.unknowntec.com"
   - guzzoni.apple.com
@@ -53,7 +51,7 @@ proxy-groups:
 - name: "♻️ ALL"
   type: url-test
   include-all: true
-  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
@@ -339,7 +337,7 @@ proxy-groups:
   type: url-test
   include-all: true
   filter: "(?i)港|HK|Hong"
-  exclude-filter: "(?i)台湾|日本|新加坡|美国|韩国|狮城|南朝鲜|US|SG|JP|KR|TW|台灣|美國|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)台湾|日本|新加坡|美国|韩国|狮城|南朝鲜|US|SG|JP|KR|TW|台灣|美國|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
@@ -349,7 +347,7 @@ proxy-groups:
   type: url-test
   include-all: true
   filter: "(?i)台|TW|Taiwan"
-  exclude-filter: "(?i)港|日|韩|新|美|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)港|日|韩|新|美|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
@@ -359,7 +357,7 @@ proxy-groups:
   type: url-test
   include-all: true
   filter: "(?i)美国|美國|US|洛杉矶|西雅图|States|American"
-  exclude-filter: "(?i)香港|台湾|日本|新加坡|韩国|狮城|南朝鲜|SG|JP|KR|HK|TW|台灣|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)香港|台湾|日本|新加坡|韩国|狮城|南朝鲜|SG|JP|KR|HK|TW|台灣|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
@@ -369,7 +367,7 @@ proxy-groups:
   type: url-test
   include-all: true
   filter: "(?i)KR|Korea|KOR|首尔|韩|韓"
-  exclude-filter: "(?i)香港|台湾|新加坡|美国|狮城|南朝鲜|US|SG|HK|TW|台灣|美國|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)香港|台湾|新加坡|美国|狮城|南朝鲜|US|SG|HK|TW|台灣|美國|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
@@ -379,7 +377,7 @@ proxy-groups:
   type: url-test
   include-all: true
   filter: "(?i)\U0001F1EC\U0001F1E7|英国|UK|伦敦|英格兰|伯明翰|泰恩河畔纽卡斯尔|利兹|爱丁堡|格拉斯哥|苏格兰"
-  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
@@ -389,7 +387,7 @@ proxy-groups:
   type: url-test
   include-all: true
   filter: "(?i)日本|JP|Japan"
-  exclude-filter: "(?i)香港|台湾|新加坡|美国|韩国|狮城|南朝鲜|US|SG|KR|HK|TW|台灣|美國|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)香港|台湾|新加坡|美国|韩国|狮城|南朝鲜|US|SG|KR|HK|TW|台灣|美國|韓國|獅城|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
@@ -399,7 +397,7 @@ proxy-groups:
   type: fallback
   include-all: true
   filter: "(?i)新加坡|狮城|SG|Singapore"
-  exclude-filter: "(?i)香港|台湾|日本|美国|韩国|南朝鲜|US|JP|KR|HK|TW|台灣|美國|韓國|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)香港|台湾|日本|美国|韩国|南朝鲜|US|JP|KR|HK|TW|台灣|美國|韓國|套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
@@ -408,7 +406,7 @@ proxy-groups:
   type: url-test
   include-all: true
   filter: "(?i)\U0001F1E9\U0001F1EA|德国|DEU|DE|柏林|慕尼黑|汉堡|科隆|Germany"
-  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
@@ -418,17 +416,29 @@ proxy-groups:
   type: url-test
   include-all: true
   filter: "(?i)\U0001F1E8\U0001F1E6|加拿大|CA|渥太华"
-  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
   url: https://www.gstatic.com/generate_204
   interval: 3600
   timeout: 5000
   tolerance: 100
   lazy: true
+- name: "\U0001FAA2 Tailscale"
+  type: select
+  include-all: true
+  filter: "(?i)tailscale"
+  proxies:
+  - DIRECT
 - name: "\U0001F310 全球直连"
   type: select
   proxies:
   - DIRECT
 rule-providers:
+  carson-tailscale:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/cansome5/shadowrokect/main/rules/carson-tailscale.list
+    interval: 86400
   carson-direct:
     type: http
     behavior: classical
@@ -694,6 +704,7 @@ rule-providers:
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/cn.list
     interval: 86400
 rules:
+- "RULE-SET,carson-tailscale,\U0001FAA2 Tailscale"
 - "RULE-SET,carson-direct,\U0001F310 全球直连"
 - "RULE-SET,carson-remio,\U0001F5A5️ Remio"
 - RULE-SET,private,DIRECT
