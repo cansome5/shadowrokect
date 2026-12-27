@@ -1,4 +1,4 @@
-# Clash / Mihomo 全托管精细规则方案 [v20261226-3 · AI版 · 45 rule-providers · 原生 Tailscale 组]
+# Clash / Mihomo 全托管精细规则方案 [v20261227-7 · AI版 · 统一出口 新→日→台→美 · 45 rule-providers · 原生 Tailscale 组]
 # 12 个 carson-*.list（294 条自定义精分规则）+ 33 个 MetaCubeX 上游规则集，全部每 24h 自动热更新。
 # 🪢 Tailscale 组：Mac 选 DIRECT（走官方 App），iPhone 可挂自建 type: tailscale 节点免切 VPN。
 # CN/AI 唯一差异：carson-apple-siri 指向 🌐 全球直连（CN）或 🍎 Apple AI（AI）。
@@ -48,6 +48,17 @@ proxy-groups:
   - "\U0001F1E8\U0001F1F3 台湾节点"
   - "\U0001F1EC\U0001F1E7 英国节点"
   - "\U0001F1F0\U0001F1F7 韩国节点"
+- name: "\U0001F6A6 统一出口"
+  type: fallback
+  proxies:
+    - "\U0001F1F8\U0001F1EC 新加坡节点"
+    - "\U0001F1EF\U0001F1F5 日本节点"
+    - "\U0001F1E8\U0001F1F3 台湾节点"
+    - "\U0001F1FA\U0001F1F8 美国节点"
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  timeout: 5000
+  lazy: true
 - name: "♻️ ALL"
   type: url-test
   include-all: true
@@ -709,45 +720,45 @@ rules:
 - "RULE-SET,carson-remio,\U0001F5A5️ Remio"
 - RULE-SET,private,DIRECT
 - "RULE-SET,carson-apple-siri,\U0001F34E Apple AI"
-- "RULE-SET,carson-gemini,\U0001F537 Gemini"
-- "RULE-SET,google-gemini,\U0001F537 Gemini"
-- "RULE-SET,carson-ai,\U0001F916️ 人工智能"
-- "RULE-SET,github-copilot,\U0001F916️ 人工智能"
-- "RULE-SET,category-ai-!cn,\U0001F916️ 人工智能"
-- "RULE-SET,carson-meta,\U0001F4F8 Meta AI"
-- "RULE-SET,carson-facebook,\U0001F464 Facebook"
-- "RULE-SET,youtube,\U0001F4F9 YouTube"
-- "RULE-SET,netflix,\U0001F3A5 Netflix"
-- "RULE-SET,disney,\U0001F3AC Disney+"
-- "RULE-SET,carson-hbo,\U0001F4FA HBO"
-- "RULE-SET,hbo,\U0001F4FA HBO"
-- "RULE-SET,spotify,\U0001F3BB Spotify"
+- "RULE-SET,carson-gemini,\U0001F6A6 统一出口"
+- "RULE-SET,google-gemini,\U0001F6A6 统一出口"
+- "RULE-SET,carson-ai,\U0001F6A6 统一出口"
+- "RULE-SET,github-copilot,\U0001F6A6 统一出口"
+- "RULE-SET,category-ai-!cn,\U0001F6A6 统一出口"
+- "RULE-SET,carson-meta,\U0001F6A6 统一出口"
+- "RULE-SET,carson-facebook,\U0001F6A6 统一出口"
+- "RULE-SET,youtube,\U0001F6A6 统一出口"
+- "RULE-SET,netflix,\U0001F6A6 统一出口"
+- "RULE-SET,disney,\U0001F6A6 统一出口"
+- "RULE-SET,carson-hbo,\U0001F6A6 统一出口"
+- "RULE-SET,hbo,\U0001F6A6 统一出口"
+- "RULE-SET,spotify,\U0001F6A6 统一出口"
 - "RULE-SET,carson-tiktok,\U0001F3B5 TikTok"
 - "RULE-SET,tiktok,\U0001F3B5 TikTok"
-- "RULE-SET,twitch,\U0001F3AE Twitch"
-- "RULE-SET,carson-telegram,\U0001F4F2 Telegram"
-- "RULE-SET,telegram,\U0001F4F2 Telegram"
-- "RULE-SET,twitter,\U0001F4C4 Twitter"
-- "RULE-SET,facebook,\U0001F464 Facebook"
-- "RULE-SET,instagram,\U0001F4F8 Instagram"
-- "RULE-SET,whatsapp,\U0001F4AC WhatsApp"
-- "RULE-SET,meta,\U0001F4F8 Meta AI"
-- "RULE-SET,pinterest,\U0001F4CC Pinterest"
-- "RULE-SET,reddit,\U0001F4D6 Reddit"
-- "RULE-SET,discord,\U0001F426 Discord"
-- "RULE-SET,linkedin,\U0001F4BC LinkedIn"
-- "RULE-SET,signal,\U0001F512 Signal"
-- "RULE-SET,line,\U0001F49A LINE"
-- "RULE-SET,google,\U0001F680 策略选择"
-- "RULE-SET,github,\U0001F419 GitHub"
+- "RULE-SET,twitch,\U0001F6A6 统一出口"
+- "RULE-SET,carson-telegram,\U0001F6A6 统一出口"
+- "RULE-SET,telegram,\U0001F6A6 统一出口"
+- "RULE-SET,twitter,\U0001F6A6 统一出口"
+- "RULE-SET,facebook,\U0001F6A6 统一出口"
+- "RULE-SET,instagram,\U0001F6A6 统一出口"
+- "RULE-SET,whatsapp,\U0001F6A6 统一出口"
+- "RULE-SET,meta,\U0001F6A6 统一出口"
+- "RULE-SET,pinterest,\U0001F6A6 统一出口"
+- "RULE-SET,reddit,\U0001F6A6 统一出口"
+- "RULE-SET,discord,\U0001F6A6 统一出口"
+- "RULE-SET,linkedin,\U0001F6A6 统一出口"
+- "RULE-SET,signal,\U0001F6A6 统一出口"
+- "RULE-SET,line,\U0001F6A6 统一出口"
+- "RULE-SET,google,\U0001F6A6 统一出口"
+- "RULE-SET,github,\U0001F6A6 统一出口"
 - RULE-SET,microsoft,Ⓜ️ 微软服务
 - "RULE-SET,apple,\U0001F34E 苹果服务"
 - "RULE-SET,steam,\U0001F3AE 游戏平台"
 - "RULE-SET,playstation,\U0001F3AE 游戏平台"
 - "RULE-SET,nintendo,\U0001F3AE 游戏平台"
 - "RULE-SET,blizzard,\U0001F3AE 游戏平台"
-- "RULE-SET,carson-proxy,\U0001F680 策略选择"
+- "RULE-SET,carson-proxy,\U0001F6A6 统一出口"
 - "RULE-SET,bilibili,\U0001F4FD 哔哩哔哩"
 - RULE-SET,cn,DIRECT
 - GEOIP,CN,DIRECT
-- "MATCH,\U0001F680 策略选择"
+- "MATCH,\U0001F6A6 统一出口"
