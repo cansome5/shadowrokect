@@ -1,4 +1,5 @@
 // Surge Home Panel: One-tap toggle for "全局锁单IP (保留Tailscale)" module
+// Auto-resolves chosen Global IP policy & concrete node
 // Maintained by Antigravity-Desktop in cansome5/shadowrokect
 
 const EXACT_NAME = "全局锁单IP (保留Tailscale)";
@@ -27,17 +28,30 @@ function findModuleName(available) {
   );
 }
 
-async function getSelectedGlobalPolicy() {
+async function getGroupSelection(groupName) {
   try {
     const res = await httpAPI(
       "GET",
-      `/v1/policy_groups/select?group_name=${encodeURIComponent(GROUP_NAME)}`,
+      `/v1/policy_groups/select?group_name=${encodeURIComponent(groupName)}`,
       null
     );
-    return (res && res.policy) ? res.policy : "";
+    return res && res.policy ? String(res.policy) : "";
   } catch (_) {
     return "";
   }
+}
+
+async function resolveGlobalPolicy() {
+  const first = await getGroupSelection(GROUP_NAME);
+  if (!first) return GROUP_NAME;
+  // Follow nested select groups (e.g. Selected IP -> Default Route -> 新加坡节点)
+  let current = first;
+  for (let i = 0; i < 3; i++) {
+    const next = await getGroupSelection(current);
+    if (!next || next === current) break;
+    current = next;
+  }
+  return current !== first ? `${first} → ${current}` : first;
 }
 
 (async () => {
@@ -50,7 +64,7 @@ async function getSelectedGlobalPolicy() {
     if (!target) {
       $done({
         title: "全局锁单 IP",
-        content: "未检测到模块，请先在「配置 → 模块」安装\nGlobal-Lock-Keep-Tailscale.sgmodule",
+        content: "未检测到模块，请先安装\nGlobal-Lock-Keep-Tailscale.sgmodule",
         icon: "exclamationmark.triangle.fill",
         "icon-color": "#FF9500",
       });
@@ -66,20 +80,19 @@ async function getSelectedGlobalPolicy() {
       isOn = nextState;
     }
 
-    const selected = await getSelectedGlobalPolicy();
-    const policyLine = selected ? `出口：${selected}` : `出口：${GROUP_NAME}`;
+    const displayPolicy = await resolveGlobalPolicy();
 
     if (isOn) {
       $done({
         title: "全局锁单 IP · 已开启",
-        content: `${policyLine}（保 Tailscale）\n点击右上角刷新按钮 → 恢复规则分流`,
+        content: `当前出口：${displayPolicy}\n保留 Tailscale · 点右上角恢复分流`,
         icon: "lock.shield.fill",
         "icon-color": "#FF9500",
       });
     } else {
       $done({
         title: "全局锁单 IP · 已关闭",
-        content: `当前：正常规则分流（预设 ${selected || GROUP_NAME}）\n点击右上角刷新按钮 → 一键锁定全局`,
+        content: `规则分流中 · 预设：${displayPolicy}\n点右上角 → 一键锁定全局`,
         icon: "lock.open.fill",
         "icon-color": "#34C759",
       });
