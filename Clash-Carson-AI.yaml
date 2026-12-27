@@ -1,4 +1,4 @@
-# Clash / Mihomo 全托管精细规则方案 [v20261227-12 · AI版 · 统一出口 新→日→台→美 · 45 rule-providers · 原生 Tailscale 组]
+# Clash / Mihomo 全托管精细规则方案 [v20261227-30 · AI版 · Default Route 新→日→台→美 · 45 rule-providers · 原生 Tailscale 组]
 # 12 个 carson-*.list（294 条自定义精分规则）+ 33 个 MetaCubeX 上游规则集，全部每 24h 自动热更新。
 # 🪢 Tailscale 组：Mac 选 DIRECT（走官方 App），iPhone 可挂自建 type: tailscale 节点免切 VPN。
 # CN/AI 唯一差异：carson-apple-siri 指向 🌐 全球直连（CN）或 🍎 Apple AI（AI）。
@@ -48,10 +48,10 @@ proxy-groups:
   - "\U0001F1E8\U0001F1F3 台湾节点"
   - "\U0001F1EC\U0001F1E7 英国节点"
   - "\U0001F1F0\U0001F1F7 韩国节点"
-- name: "\U0001F3AF 手动指定"
+- name: "Selected IP"
   type: select
   proxies:
-  - "\U0001F6A6 统一出口"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -72,7 +72,7 @@ proxy-groups:
   - "\U0001F1F5\U0001F1ED 菲律宾节点"
   - "\U0001F1F2\U0001F1FE 马来西亚节点"
   - "♻️ ALL"
-- name: "\U0001F6A6 统一出口"
+- name: "Default Route"
   type: fallback
   proxies:
     - "\U0001F1F8\U0001F1EC 新加坡节点"
@@ -95,8 +95,8 @@ proxy-groups:
 - name: "ChatGPT"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -120,8 +120,8 @@ proxy-groups:
 - name: "Claude"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -145,8 +145,8 @@ proxy-groups:
 - name: "Copilot"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -170,8 +170,8 @@ proxy-groups:
 - name: "\U0001F916️ 人工智能"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -194,8 +194,8 @@ proxy-groups:
 - name: "\U0001F4F9 YouTube"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -218,8 +218,8 @@ proxy-groups:
 - name: "\U0001F3A5 Netflix"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -242,8 +242,8 @@ proxy-groups:
 - name: "\U0001F3AC Disney+"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -266,8 +266,8 @@ proxy-groups:
 - name: "\U0001F3BB Spotify"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -291,8 +291,8 @@ proxy-groups:
   type: select
   proxies:
   - "\U0001F1FA\U0001F1F8 美国节点"
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -314,8 +314,8 @@ proxy-groups:
 - name: "\U0001F4FA HBO"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -338,8 +338,8 @@ proxy-groups:
 - name: "\U0001F3AE Twitch"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -362,8 +362,8 @@ proxy-groups:
 - name: "\U0001F4F2 Telegram"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -386,8 +386,8 @@ proxy-groups:
 - name: "\U0001F4C4 Twitter"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -410,8 +410,8 @@ proxy-groups:
 - name: "\U0001F464 Facebook"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -434,8 +434,8 @@ proxy-groups:
 - name: "\U0001F4F8 Instagram"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -458,8 +458,8 @@ proxy-groups:
 - name: "\U0001F4AC WhatsApp"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -482,8 +482,8 @@ proxy-groups:
 - name: "\U0001F4D6 Reddit"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -506,8 +506,8 @@ proxy-groups:
 - name: "\U0001F426 Discord"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -530,8 +530,8 @@ proxy-groups:
 - name: "\U0001F4BC LinkedIn"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -554,8 +554,8 @@ proxy-groups:
 - name: "\U0001F4CC Pinterest"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -578,8 +578,8 @@ proxy-groups:
 - name: "\U0001F512 Signal"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -602,8 +602,8 @@ proxy-groups:
 - name: "\U0001F49A LINE"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -627,8 +627,8 @@ proxy-groups:
   type: select
   proxies:
   - "\U0001F310 全球直连"
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -652,8 +652,8 @@ proxy-groups:
   type: select
   proxies:
   - "\U0001F310 全球直连"
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -677,8 +677,8 @@ proxy-groups:
   type: select
   proxies:
   - "\U0001F310 全球直连"
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -702,8 +702,8 @@ proxy-groups:
   type: select
   proxies:
   - "\U0001F310 全球直连"
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -727,8 +727,8 @@ proxy-groups:
   type: select
   proxies:
   - "\U0001F1FA\U0001F1F8 美国节点"
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -750,8 +750,8 @@ proxy-groups:
 - name: "\U0001F537 Gemini"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -774,8 +774,8 @@ proxy-groups:
 - name: "\U0001F419 GitHub"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -798,8 +798,8 @@ proxy-groups:
 - name: "\U0001F4F8 Meta AI"
   type: select
   proxies:
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -823,8 +823,8 @@ proxy-groups:
   type: select
   proxies:
   - "\U0001F1FA\U0001F1F8 美国节点"
-  - "\U0001F3AF 手动指定"
-  - "\U0001F6A6 统一出口"
+  - "Selected IP"
+  - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
@@ -1397,7 +1397,7 @@ rules:
 - "RULE-SET,linkedin,\U0001F4BC LinkedIn"
 - "RULE-SET,signal,\U0001F512 Signal"
 - "RULE-SET,line,\U0001F49A LINE"
-- "RULE-SET,google,\U0001F3AF 手动指定"
+- "RULE-SET,google,Selected IP"
 - "RULE-SET,github,\U0001F419 GitHub"
 - RULE-SET,microsoft,Ⓜ️ 微软服务
 - "RULE-SET,apple,\U0001F34E 苹果服务"
@@ -1405,8 +1405,8 @@ rules:
 - "RULE-SET,playstation,\U0001F3AE 游戏平台"
 - "RULE-SET,nintendo,\U0001F3AE 游戏平台"
 - "RULE-SET,blizzard,\U0001F3AE 游戏平台"
-- "RULE-SET,carson-proxy,\U0001F3AF 手动指定"
+- "RULE-SET,carson-proxy,Selected IP"
 - "RULE-SET,bilibili,\U0001F4FD 哔哩哔哩"
 - RULE-SET,cn,DIRECT
 - GEOIP,CN,DIRECT
-- "MATCH,\U0001F3AF 手动指定"
+- "MATCH,Selected IP"
