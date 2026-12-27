@@ -1,0 +1,7 @@
+#!name=轻量去广告 (Sukka 纯域名层)
+#!desc=基于 Sukka (ruleset.skk.moe) 官方纯域名去广告与防跟踪规则，不开 MitM 拆包、低误杀、几乎零耗电、上游自动更新。随时可一键关闭。
+#!category=Carson
+
+[Rule]
+DOMAIN-SET,https://ruleset.skk.moe/List/domainset/reject.conf,REJECT
+RULE-SET,https://ruleset.skk.moe/List/non_ip/reject.conf,REJECT
