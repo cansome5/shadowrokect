@@ -1,5 +1,6 @@
 // Surge Panel: Subscription Traffic & Expiry Info
-// Pass subscription URL via [Panel] argument="url=<ENCODED_OR_RAW_URL>&title=WgetCloud"
+// Fetches over DIRECT first (many providers return 403 on proxy IPs), falls back to default policy.
+// Pass subscription URL via [Script] argument="title=WgetCloud&url=<ENCODED_OR_RAW_URL>"
 // Maintained by Antigravity-Desktop in cansome5/shadowrokect
 
 function parseArgs(argStr) {
@@ -51,28 +52,21 @@ function parseUserInfo(header) {
   return info;
 }
 
-function headOrGet(url) {
+function fetchUserInfo(url, policy) {
   return new Promise((resolve, reject) => {
     const opts = {
       url,
       timeout: 8,
       headers: { "User-Agent": "Surge/2600" },
     };
-    $httpClient.head(opts, (err, resp) => {
-      if (!err && resp && resp.status < 400 && resp.headers) {
-        const key = Object.keys(resp.headers).find(
-          (k) => k.toLowerCase() === "subscription-userinfo"
-        );
-        if (key) return resolve({ status: resp.status, sui: resp.headers[key] });
-      }
-      $httpClient.get(opts, (err2, resp2) => {
-        if (err2) return reject(err2);
-        const h = (resp2 && resp2.headers) || {};
-        const key = Object.keys(h).find(
-          (k) => k.toLowerCase() === "subscription-userinfo"
-        );
-        resolve({ status: resp2 ? resp2.status : 0, sui: key ? h[key] : "" });
-      });
+    if (policy) opts.policy = policy;
+    $httpClient.get(opts, (err, resp) => {
+      if (err) return reject(err);
+      const h = (resp && resp.headers) || {};
+      const key = Object.keys(h).find(
+        (k) => k.toLowerCase() === "subscription-userinfo"
+      );
+      resolve({ status: resp ? resp.status : 0, sui: key ? h[key] : "" });
     });
   });
 }
@@ -93,11 +87,14 @@ function headOrGet(url) {
   }
 
   try {
-    const { status, sui } = await headOrGet(url);
-    if (!sui) {
-      throw new Error(`HTTP ${status}（未返回 subscription-userinfo）`);
+    let res = await fetchUserInfo(url, "DIRECT");
+    if (!res.sui) {
+      res = await fetchUserInfo(url, "");
     }
-    const info = parseUserInfo(sui);
+    if (!res.sui) {
+      throw new Error(`HTTP ${res.status}（未返回 subscription-userinfo）`);
+    }
+    const info = parseUserInfo(res.sui);
     const used = (info.upload || 0) + (info.download || 0);
     const total = info.total || 0;
     const left = Math.max(0, total - used);
@@ -114,7 +111,7 @@ function headOrGet(url) {
   } catch (err) {
     $done({
       title: `${title} · 读取失败`,
-      content: `${err && err.message ? err.message : String(err)}\n如报 403 请更新机场最新订阅链接`,
+      content: `${err && err.message ? err.message : String(err)}\n如报 403 请检查是否走了代理节点`,
       icon: "exclamationmark.triangle.fill",
       "icon-color": "#FF9500",
     });
