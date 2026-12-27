@@ -13,3 +13,7 @@ DOMAIN-SUFFIX,oculuscdn.com
 DOMAIN-SUFFIX,oculusvr.com
 DOMAIN-SUFFIX,ocul.us
 DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,wa.me
+DOMAIN-SUFFIX,workplace.com
+DOMAIN,staticxx.facebook.com
