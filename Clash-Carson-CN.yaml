@@ -1,4 +1,4 @@
-# Clash / Mihomo 全托管精细规则方案 [v20261227-7 · CN版 · 统一出口 新→日→台→美 · 45 rule-providers · 原生 Tailscale 组]
+# Clash / Mihomo 全托管精细规则方案 [v20261227-10 · CN版 · 统一出口 新→日→台→美 · 45 rule-providers · 原生 Tailscale 组]
 # 12 个 carson-*.list（294 条自定义精分规则）+ 33 个 MetaCubeX 上游规则集，全部每 24h 自动热更新。
 # 🪢 Tailscale 组：Mac 选 DIRECT（走官方 App），iPhone 可挂自建 type: tailscale 节点免切 VPN。
 # CN/AI 唯一差异：carson-apple-siri 指向 🌐 全球直连（CN）或 🍎 Apple AI（AI）。
@@ -48,6 +48,30 @@ proxy-groups:
   - "\U0001F1E8\U0001F1F3 台湾节点"
   - "\U0001F1EC\U0001F1E7 英国节点"
   - "\U0001F1F0\U0001F1F7 韩国节点"
+- name: "\U0001F3AF 手动指定"
+  type: select
+  proxies:
+  - "\U0001F6A6 统一出口"
+  - "\U0001F1F8\U0001F1EC 新加坡节点"
+  - "\U0001F1EF\U0001F1F5 日本节点"
+  - "\U0001F1E8\U0001F1F3 台湾节点"
+  - "\U0001F1FA\U0001F1F8 美国节点"
+  - "\U0001F1ED\U0001F1F0 香港节点"
+  - "\U0001F1F0\U0001F1F7 韩国节点"
+  - "\U0001F1EC\U0001F1E7 英国节点"
+  - "\U0001F1E9\U0001F1EA 德国"
+  - "\U0001F1E8\U0001F1E6 加拿大"
+  - "\U0001F1F7\U0001F1FA 俄罗斯节点"
+  - "\U0001F1EE\U0001F1E9 印尼节点"
+  - "\U0001F1EE\U0001F1F3 印度节点"
+  - "\U0001F1F9\U0001F1F7 土耳其节点"
+  - "\U0001F1E7\U0001F1F7 巴西节点"
+  - "\U0001F1F9\U0001F1ED 泰国节点"
+  - "\U0001F1E6\U0001F1FA 澳大利亚节点"
+  - "\U0001F1F3\U0001F1F1 荷兰节点"
+  - "\U0001F1F5\U0001F1ED 菲律宾节点"
+  - "\U0001F1F2\U0001F1FE 马来西亚节点"
+  - "♻️ ALL"
 - name: "\U0001F6A6 统一出口"
   type: fallback
   proxies:
@@ -433,6 +457,106 @@ proxy-groups:
   timeout: 5000
   tolerance: 100
   lazy: true
+- name: "\U0001F1F7\U0001F1FA 俄罗斯节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1F7\U0001F1FA|俄罗斯|俄羅斯|RU|莫斯科|Moscow"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
+- name: "\U0001F1EE\U0001F1E9 印尼节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1EE\U0001F1E9|印尼|印度尼西亚|ID|雅加达|Jakarta"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
+- name: "\U0001F1EE\U0001F1F3 印度节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1EE\U0001F1F3|印度|IN|孟买|新德里|Mumbai|Delhi"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
+- name: "\U0001F1F9\U0001F1F7 土耳其节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1F9\U0001F1F7|土耳其|TR|伊斯坦布尔|Istanbul"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
+- name: "\U0001F1E7\U0001F1F7 巴西节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1E7\U0001F1F7|巴西|BR|圣保罗|Sao Paulo"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
+- name: "\U0001F1F9\U0001F1ED 泰国节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1F9\U0001F1ED|泰国|泰國|TH|曼谷|Bangkok"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
+- name: "\U0001F1E6\U0001F1FA 澳大利亚节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1E6\U0001F1FA|澳大利亚|澳洲|AU|悉尼|Sydney"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
+- name: "\U0001F1F3\U0001F1F1 荷兰节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1F3\U0001F1F1|荷兰|荷蘭|NL|阿姆斯特丹|Amsterdam"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
+- name: "\U0001F1F5\U0001F1ED 菲律宾节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1F5\U0001F1ED|菲律宾|PH|马尼拉|Manila"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
+- name: "\U0001F1F2\U0001F1FE 马来西亚节点"
+  type: url-test
+  include-all: true
+  filter: "(?i)\U0001F1F2\U0001F1FE|马来西亚|馬來西亞|MY|吉隆坡|Kuala"
+  exclude-filter: "(?i)套餐|到期|重置|订阅|流量|官网|剩余|过期|日期|网址|地址|更新|群|频道|说明|通知|获取时间|tailscale"
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  timeout: 5000
+  tolerance: 100
+  lazy: true
 - name: "\U0001FAA2 Tailscale"
   type: select
   include-all: true
@@ -720,45 +844,45 @@ rules:
 - "RULE-SET,carson-remio,\U0001F5A5️ Remio"
 - RULE-SET,private,DIRECT
 - "RULE-SET,carson-apple-siri,\U0001F310 全球直连"
-- "RULE-SET,carson-gemini,\U0001F6A6 统一出口"
-- "RULE-SET,google-gemini,\U0001F6A6 统一出口"
-- "RULE-SET,carson-ai,\U0001F6A6 统一出口"
-- "RULE-SET,github-copilot,\U0001F6A6 统一出口"
-- "RULE-SET,category-ai-!cn,\U0001F6A6 统一出口"
-- "RULE-SET,carson-meta,\U0001F6A6 统一出口"
-- "RULE-SET,carson-facebook,\U0001F6A6 统一出口"
-- "RULE-SET,youtube,\U0001F6A6 统一出口"
-- "RULE-SET,netflix,\U0001F6A6 统一出口"
-- "RULE-SET,disney,\U0001F6A6 统一出口"
-- "RULE-SET,carson-hbo,\U0001F6A6 统一出口"
-- "RULE-SET,hbo,\U0001F6A6 统一出口"
-- "RULE-SET,spotify,\U0001F6A6 统一出口"
+- "RULE-SET,carson-gemini,\U0001F3AF 手动指定"
+- "RULE-SET,google-gemini,\U0001F3AF 手动指定"
+- "RULE-SET,carson-ai,\U0001F3AF 手动指定"
+- "RULE-SET,github-copilot,\U0001F3AF 手动指定"
+- "RULE-SET,category-ai-!cn,\U0001F3AF 手动指定"
+- "RULE-SET,carson-meta,\U0001F3AF 手动指定"
+- "RULE-SET,carson-facebook,\U0001F3AF 手动指定"
+- "RULE-SET,youtube,\U0001F3AF 手动指定"
+- "RULE-SET,netflix,\U0001F3AF 手动指定"
+- "RULE-SET,disney,\U0001F3AF 手动指定"
+- "RULE-SET,carson-hbo,\U0001F3AF 手动指定"
+- "RULE-SET,hbo,\U0001F3AF 手动指定"
+- "RULE-SET,spotify,\U0001F3AF 手动指定"
 - "RULE-SET,carson-tiktok,\U0001F3B5 TikTok"
 - "RULE-SET,tiktok,\U0001F3B5 TikTok"
-- "RULE-SET,twitch,\U0001F6A6 统一出口"
-- "RULE-SET,carson-telegram,\U0001F6A6 统一出口"
-- "RULE-SET,telegram,\U0001F6A6 统一出口"
-- "RULE-SET,twitter,\U0001F6A6 统一出口"
-- "RULE-SET,facebook,\U0001F6A6 统一出口"
-- "RULE-SET,instagram,\U0001F6A6 统一出口"
-- "RULE-SET,whatsapp,\U0001F6A6 统一出口"
-- "RULE-SET,meta,\U0001F6A6 统一出口"
-- "RULE-SET,pinterest,\U0001F6A6 统一出口"
-- "RULE-SET,reddit,\U0001F6A6 统一出口"
-- "RULE-SET,discord,\U0001F6A6 统一出口"
-- "RULE-SET,linkedin,\U0001F6A6 统一出口"
-- "RULE-SET,signal,\U0001F6A6 统一出口"
-- "RULE-SET,line,\U0001F6A6 统一出口"
-- "RULE-SET,google,\U0001F6A6 统一出口"
-- "RULE-SET,github,\U0001F6A6 统一出口"
+- "RULE-SET,twitch,\U0001F3AF 手动指定"
+- "RULE-SET,carson-telegram,\U0001F3AF 手动指定"
+- "RULE-SET,telegram,\U0001F3AF 手动指定"
+- "RULE-SET,twitter,\U0001F3AF 手动指定"
+- "RULE-SET,facebook,\U0001F3AF 手动指定"
+- "RULE-SET,instagram,\U0001F3AF 手动指定"
+- "RULE-SET,whatsapp,\U0001F3AF 手动指定"
+- "RULE-SET,meta,\U0001F3AF 手动指定"
+- "RULE-SET,pinterest,\U0001F3AF 手动指定"
+- "RULE-SET,reddit,\U0001F3AF 手动指定"
+- "RULE-SET,discord,\U0001F3AF 手动指定"
+- "RULE-SET,linkedin,\U0001F3AF 手动指定"
+- "RULE-SET,signal,\U0001F3AF 手动指定"
+- "RULE-SET,line,\U0001F3AF 手动指定"
+- "RULE-SET,google,\U0001F3AF 手动指定"
+- "RULE-SET,github,\U0001F3AF 手动指定"
 - RULE-SET,microsoft,Ⓜ️ 微软服务
 - "RULE-SET,apple,\U0001F34E 苹果服务"
 - "RULE-SET,steam,\U0001F3AE 游戏平台"
 - "RULE-SET,playstation,\U0001F3AE 游戏平台"
 - "RULE-SET,nintendo,\U0001F3AE 游戏平台"
 - "RULE-SET,blizzard,\U0001F3AE 游戏平台"
-- "RULE-SET,carson-proxy,\U0001F6A6 统一出口"
+- "RULE-SET,carson-proxy,\U0001F3AF 手动指定"
 - "RULE-SET,bilibili,\U0001F4FD 哔哩哔哩"
 - RULE-SET,cn,DIRECT
 - GEOIP,CN,DIRECT
-- "MATCH,\U0001F6A6 统一出口"
+- "MATCH,\U0001F3AF 手动指定"
