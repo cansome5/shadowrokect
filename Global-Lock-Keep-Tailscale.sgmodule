@@ -1,0 +1,14 @@
+#!name=全局锁单IP (保留Tailscale)
+#!desc=开启后所有国内外 TCP/UDP 流量强制走「Global IP」所选节点，保留 Tailscale 与局域网直连。关闭即秒还原全部原分流规则。
+#!category=Carson
+
+[Rule]
+DOMAIN-SUFFIX,ts.net,Tailscale
+IP-CIDR,100.64.0.0/10,Tailscale,no-resolve
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+PROTOCOL,TCP,"Global IP"
+PROTOCOL,UDP,"Global IP"
