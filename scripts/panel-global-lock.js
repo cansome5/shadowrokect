@@ -150,27 +150,27 @@ async function flushDNS() {
     }
 
     if (isGlobal) {
-      const globalDisplay = await resolvePolicy(GLOBAL_GROUP);
+      const globalLeaf = await resolveLeaf(GLOBAL_GROUP);
       $done({
-        title: "代理模式·全局锁单IP",
-        content: `当前出口：${globalDisplay}\n已保留Tailscale·点右上角回默认`,
-        icon: "lock.shield.fill",
-        "icon-color": "#FF9500",
+        title: "代理模式·全局模式",
+        content: `当前IP：${globalLeaf}·Tailscale已保留\n点右上角一键回规则模式`,
+        icon: "lock.shield",
+        "icon-color": "#1B9AF7",
       });
     } else if (isDirect) {
       $done({
-        title: "代理模式·全流量直连",
-        content: "已保留Tailscale\n点右上角回默认规则",
-        icon: "arrow.triangle.turn.up.right.circle.fill",
-        "icon-color": "#007AFF",
+        title: "代理模式·直连模式",
+        content: "全流量直连·Tailscale已保留\n点右上角一键回规则模式",
+        icon: "arrow.forward",
+        "icon-color": "#34C759",
       });
     } else if (isCustomNode) {
-      const selectedDisplay = await resolvePolicy(SELECTED_GROUP);
+      const selectedLeaf = await resolveLeaf(SELECTED_GROUP);
       $done({
         title: "代理模式·指定节点",
-        content: `当前路由：${selectedDisplay}\n点右上角一键回默认路由`,
-        icon: "pin.circle.fill",
-        "icon-color": "#00B4D8",
+        content: `当前IP：${selectedLeaf}·Tailscale已保留\n点右上角一键回规则模式`,
+        icon: "mappin.and.ellipse",
+        "icon-color": "#FD6631",
       });
     } else {
       const [defaultLeaf, globalLeaf] = await Promise.all([
@@ -178,10 +178,10 @@ async function flushDNS() {
         resolveLeaf(GLOBAL_GROUP),
       ]);
       $done({
-        title: "代理模式·默认规则",
-        content: `默认：${defaultLeaf}·全局预设：${globalLeaf}\n点右上角一键锁定全局`,
-        icon: "lock.open.fill",
-        "icon-color": "#34C759",
+        title: "代理模式·规则模式",
+        content: `默认IP：${defaultLeaf}·全局预设：${globalLeaf}\n点右上角一键切全局模式`,
+        icon: "arrow.triangle.branch",
+        "icon-color": "#7B72E9",
       });
     }
   } catch (err) {
