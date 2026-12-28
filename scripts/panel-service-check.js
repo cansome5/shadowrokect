@@ -20,10 +20,10 @@ function probe(name, url, timeout = 4) {
     $httpClient.get({ url, timeout }, (err, resp) => {
       const ms = Date.now() - t0;
       if (err || !resp) {
-        resolve({ name, ok: false, ms, text: `🔴${name} 超时` });
+        resolve({ name, ok: false, ms, text: `🔺${name} 超时` });
       } else {
-        const dot = ms < 300 ? "🟢" : ms < 800 ? "🟡" : "🟠";
-        resolve({ name, ok: true, ms, text: `${dot}${name} ${ms}ms` });
+        const prefix = ms >= 1200 ? "🔸" : "";
+        resolve({ name, ok: true, ms, text: `${prefix}${name} ${ms}ms` });
       }
     });
   });
@@ -41,7 +41,7 @@ function probe(name, url, timeout = 4) {
   ];
 
   if (args.ts_url) {
-    targets[5] = ["Tailscale", args.ts_url];
+    targets[5] = ["TS", args.ts_url];
   }
 
   const results = await Promise.all(targets.map(([n, u]) => probe(n, u, 4)));
@@ -51,7 +51,7 @@ function probe(name, url, timeout = 4) {
   for (let i = 0; i < results.length; i += 2) {
     const left = results[i].text;
     const right = results[i + 1] ? results[i + 1].text : "";
-    lines.push(right ? `${left} · ${right}` : left);
+    lines.push(right ? `• ${left} · ${right}` : `• ${left}`);
   }
 
   const color =

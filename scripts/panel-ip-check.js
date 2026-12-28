@@ -30,7 +30,7 @@ function flagEmoji(cc) {
     }
 
     const flag = flagEmoji(j.countryCode);
-    const loc = [j.country, j.city].filter(Boolean).join(" · ");
+    const loc = j.city && j.city !== j.country ? `${j.country} · ${j.city}` : (j.country || j.city || "未知");
     const isp = j.org || j.isp || "未知运营商";
     const asn = j.as ? j.as.split(" ")[0] : "";
 

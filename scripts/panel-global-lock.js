@@ -92,7 +92,7 @@ async function resolveGlobalPolicy() {
     } else {
       $done({
         title: "全局锁单 IP · 已关闭",
-        content: `规则分流中 · 预设：${displayPolicy}\n点右上角 → 一键锁定全局`,
+        content: `预设：${displayPolicy}\n点右上角 → 一键锁定全局`,
         icon: "lock.open.fill",
         "icon-color": "#34C759",
       });
