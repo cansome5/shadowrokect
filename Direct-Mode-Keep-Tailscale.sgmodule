@@ -1,0 +1,9 @@
+#!name=直连模式 (保留Tailscale)
+#!desc=开启后所有国内外 TCP/UDP 流量强制直连（DIRECT），同时保留 Tailscale 隧道畅通。关闭即秒还原全部原分流规则。
+#!category=Carson
+
+[Rule]
+DOMAIN-SUFFIX,ts.net,Tailscale
+IP-CIDR,100.64.0.0/10,Tailscale,no-resolve
+PROTOCOL,TCP,DIRECT
+PROTOCOL,UDP,DIRECT
