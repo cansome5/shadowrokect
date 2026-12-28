@@ -1,6 +1,6 @@
 #!name=轻量去广告 (MetaCubeX 纯域名层)
-#!desc=基于 MetaCubeX 官方每日更新的纯域名去广告与防跟踪规则（约 28KB 极轻，与主配置同源 100% 稳定加载），不开 MitM 拆包、几乎零耗电，随时可一键关闭。
+#!desc=基于 MetaCubeX 官方每日更新的纯域名去广告与防跟踪规则（约 28KB 极轻，使用 REJECT 秒拒不拖卡 App），不开 MitM 拆包、几乎零耗电，随时可一键关闭。
 #!category=Carson
 
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/category-ads-all.list,REJECT-DROP
+RULE-SET,https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/category-ads-all.list,REJECT
