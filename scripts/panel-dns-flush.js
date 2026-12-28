@@ -1,5 +1,7 @@
-// Surge Panel: One-tap Flush DNS Cache
+// Surge Panel: One-tap Flush DNS Cache (with persistent last-flush timestamp)
 // Maintained by Antigravity-Desktop in cansome5/shadowrokect
+
+const STORE_KEY = "carson_last_dns_flush";
 
 function httpAPI(method, path, body) {
   return new Promise((resolve, reject) => {
@@ -12,17 +14,36 @@ function httpAPI(method, path, body) {
 
 function nowTime() {
   const d = new Date();
-  return [d.getHours(), d.getMinutes(), d.getSeconds()]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function readLastFlush() {
+  try {
+    return typeof $persistentStore !== "undefined" ? $persistentStore.read(STORE_KEY) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeLastFlush(ts) {
+  try {
+    if (typeof $persistentStore !== "undefined") {
+      $persistentStore.write(ts, STORE_KEY);
+    }
+  } catch (_) {}
 }
 
 (async () => {
   const isButton = typeof $trigger !== "undefined" && $trigger === "button";
   if (!isButton) {
+    const last = readLastFlush();
+    const content = last
+      ? `上次清理：${last}\n点右上角立即清空DNS缓存`
+      : "切地区后App仍认旧地区时\n点右上角立即清空DNS缓存";
     $done({
-      title: "DNS 缓存清理",
-      content: "切地区后 App 仍认旧地区时\n点右上角刷新 → 立即清空 Surge DNS 缓存",
+      title: "DNS缓存清理",
+      content,
       icon: "arrow.triangle.2.circlepath.circle.fill",
       "icon-color": "#0A84FF",
     });
@@ -31,15 +52,17 @@ function nowTime() {
 
   try {
     await httpAPI("POST", "/v1/dns/flush", {});
+    const ts = nowTime();
+    writeLastFlush(ts);
     $done({
-      title: "DNS 缓存已清空",
-      content: `上次清理：${nowTime()}\n重开目标 App 即可生效新地区解析`,
+      title: "DNS缓存已清空",
+      content: `上次清理：${ts}\n重开目标App即可生效新解析`,
       icon: "checkmark.circle.fill",
       "icon-color": "#34C759",
     });
   } catch (err) {
     $done({
-      title: "DNS 清理失败",
+      title: "DNS清理失败",
       content: `${err && err.message ? err.message : String(err)}`,
       icon: "xmark.octagon.fill",
       "icon-color": "#FF3B30",
