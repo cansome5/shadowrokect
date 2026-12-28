@@ -152,14 +152,14 @@ async function flushDNS() {
     if (isGlobal) {
       const globalLeaf = await resolveLeaf(GLOBAL_GROUP);
       $done({
-        title: "代理模式·全局模式",
+        title: "代理模式·全局模式🟦",
         content: `当前IP：${globalLeaf}·Tailscale已保留\n点右上角一键回规则模式`,
         icon: "lock.shield",
         "icon-color": "#1B9AF7",
       });
     } else if (isDirect) {
       $done({
-        title: "代理模式·直连模式",
+        title: "代理模式·直连模式🟩",
         content: "全流量直连·Tailscale已保留\n点右上角一键回规则模式",
         icon: "arrow.forward",
         "icon-color": "#34C759",
@@ -167,7 +167,7 @@ async function flushDNS() {
     } else if (isCustomNode) {
       const selectedLeaf = await resolveLeaf(SELECTED_GROUP);
       $done({
-        title: "代理模式·指定节点",
+        title: "代理模式·指定节点🟧",
         content: `当前IP：${selectedLeaf}·Tailscale已保留\n点右上角一键回规则模式`,
         icon: "mappin.and.ellipse",
         "icon-color": "#FD6631",
@@ -178,7 +178,7 @@ async function flushDNS() {
         resolveLeaf(GLOBAL_GROUP),
       ]);
       $done({
-        title: "代理模式·规则模式",
+        title: "代理模式·规则模式🟪",
         content: `默认IP：${defaultLeaf}·全局预设：${globalLeaf}\n点右上角一键切全局模式`,
         icon: "arrow.triangle.branch",
         "icon-color": "#7B72E9",
