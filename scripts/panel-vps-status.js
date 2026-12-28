@@ -1,5 +1,5 @@
 /*
- * Carson Surge Panel: Fleet Status（风格 A：动态置顶 + 行首三色圆灯）
+ * Carson Surge Panel: 舰队状态（极简动态置顶 + 小号不拥挤符号）
  * 读取 oci-phx-1 Tailscale 内网只读接口（100.127.150.64:18799/status）
  * 向下兼容基础字段，并自动渲染扩展字段（disk / warn / magpie_ok / radar_ok / phx_data_pct）
  * 需在 [Script] 段传入 argument="url=http://100.127.150.64:18799/status"
@@ -44,8 +44,8 @@ $httpClient.get({ url: STATUS_URL, timeout: 4 }, (err, resp, body) => {
   const ms = Date.now() - t0;
   if (err || !resp || resp.status !== 200) {
     $done({
-      title: "Fleet Status · 隧道不可达",
-      content: `🔴 无法连接 oci-phx-1 (${ms}ms)\n请检查 Surge 内置 Tailscale 或主机状态`,
+      title: "舰队 隧道不可达",
+      content: `🔺 无法连接 oci-phx-1 (${ms}ms)\n• 请检查 Surge 内置 Tailscale 或主机状态`,
       icon: "server.rack",
       "icon-color": "#FF3B30",
     });
@@ -57,8 +57,8 @@ $httpClient.get({ url: STATUS_URL, timeout: 4 }, (err, resp, body) => {
     data = JSON.parse(body);
   } catch (e) {
     $done({
-      title: "Fleet Status · 返回解析失败",
-      content: `🟡 HTTP ${resp.status} (${ms}ms)`,
+      title: "舰队 返回解析失败",
+      content: `🔸 HTTP ${resp.status} (${ms}ms)`,
       icon: "server.rack",
       "icon-color": "#FF9500",
     });
@@ -93,10 +93,10 @@ $httpClient.get({ url: STATUS_URL, timeout: 4 }, (err, resp, body) => {
 
   const lines = [];
   if (offlineNames.length > 0) {
-    lines.push(`🔴 离线: ${offlineNames.join(" · ")}`);
+    lines.push(`🔺 离线: ${offlineNames.join(" · ")}`);
   }
   if (warns.length > 0) {
-    lines.push(`🟡 预警: ${warns.join(" · ")}`);
+    lines.push(`🔸 预警: ${warns.join(" · ")}`);
   }
 
   const healthyOf = (group) =>
@@ -106,29 +106,17 @@ $httpClient.get({ url: STATUS_URL, timeout: 4 }, (err, resp, body) => {
 
   const ociOk = healthyOf(GROUP_OCI);
   if (ociOk.length > 0) {
-    lines.push(`🟢 ${ociOk.map(fmtNode).join(" · ")}`);
+    lines.push(`• ${ociOk.map(fmtNode).join(" · ")}`);
   }
 
   const overseasOk = healthyOf(GROUP_OVERSEAS);
   if (overseasOk.length > 0) {
-    lines.push(`🟢 ${overseasOk.map(fmtNode).join(" · ")}`);
+    lines.push(`• ${overseasOk.map(fmtNode).join(" · ")}`);
   }
 
   const termsOk = healthyOf(GROUP_TERMS);
   if (termsOk.length > 0) {
-    lines.push(`🟢 ${termsOk.map((n) => shortName(n.name)).join(" · ")}`);
-  }
-
-  if (hasMagpie || hasRadar) {
-    const parts = [];
-    if (hasMagpie) parts.push("Magpie");
-    if (hasRadar) parts.push("雷达");
-    if (typeof data.phx_data_pct === "number") parts.push(`/data ${data.phx_data_pct}%`);
-    if (data.phx_load != null) parts.push(`负载 ${data.phx_load}`);
-    const coreWarn = (hasMagpie && !data.magpie_ok) || (hasRadar && !data.radar_ok) || (typeof data.phx_data_pct === "number" && data.phx_data_pct >= 85);
-    lines.push(`${coreWarn ? "🟡" : "🟢"} ${parts.join(" · ")}`);
-  } else {
-    lines.push(`🟢 负载 ${data.phx_load} · 内存 ${data.phx_mem_pct}% · ${ms}ms`);
+    lines.push(`• ${termsOk.map((n) => shortName(n.name)).join(" · ")}`);
   }
 
   let color = "#34C759";
@@ -139,7 +127,7 @@ $httpClient.get({ url: STATUS_URL, timeout: 4 }, (err, resp, body) => {
   }
 
   $done({
-    title: `Fleet Status · ${data.online}/${data.total} 在线`,
+    title: `舰队 ${data.online}/${data.total} Online`,
     content: lines.join("\n"),
     icon: "server.rack",
     "icon-color": color,
