@@ -53,6 +53,18 @@ async function resolvePolicy(groupName) {
   return current !== first ? `${first}→${current}` : first;
 }
 
+async function resolveLeaf(groupName) {
+  const first = await getGroupSelection(groupName);
+  if (!first) return groupName;
+  let current = first;
+  for (let i = 0; i < 4; i++) {
+    const next = await getGroupSelection(current);
+    if (!next || next === current) break;
+    current = next;
+  }
+  return current;
+}
+
 async function getOutboundMode() {
   try {
     const res = await httpAPI("GET", "/v1/outbound", null);
@@ -161,10 +173,13 @@ async function flushDNS() {
         "icon-color": "#00B4D8",
       });
     } else {
-      const globalDisplay = await resolvePolicy(GLOBAL_GROUP);
+      const [defaultLeaf, globalLeaf] = await Promise.all([
+        resolveLeaf(DEFAULT_ROUTE),
+        resolveLeaf(GLOBAL_GROUP),
+      ]);
       $done({
         title: "代理模式·默认规则",
-        content: `预设全局：${globalDisplay}\n点右上角一键锁定全局`,
+        content: `默认：${defaultLeaf}·全局预设：${globalLeaf}\n点右上角一键锁定全局`,
         icon: "lock.open.fill",
         "icon-color": "#34C759",
       });
