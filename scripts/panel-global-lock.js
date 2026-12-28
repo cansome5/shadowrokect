@@ -179,7 +179,7 @@ async function flushDNS() {
       ]);
       $done({
         title: "代理模式·规则模式🟪",
-        content: `默认IP：${defaultLeaf}·全局预设：${globalLeaf}\n点右上角一键切全局模式`,
+        content: `默认：${defaultLeaf}·全局：${globalLeaf}\n点右上角一键切全局模式`,
         icon: "arrow.triangle.branch",
         "icon-color": "#7B72E9",
       });
