@@ -1,4 +1,4 @@
-// Surge Panel: Core Services & Tailscale Latency Check
+// Surge Panel: Core Services & Tailscale Latency Check (compact 3-line layout)
 // Optional argument="ts_url=http://100.x.x.x:port/" for private Tailscale peer check
 // Maintained by Antigravity-Desktop in cansome5/shadowrokect
 
@@ -20,10 +20,10 @@ function probe(name, url, timeout = 4) {
     $httpClient.get({ url, timeout }, (err, resp) => {
       const ms = Date.now() - t0;
       if (err || !resp) {
-        resolve({ name, ok: false, ms, text: `🔴 ${name} 超时` });
+        resolve({ name, ok: false, ms, text: `🔴${name} 超时` });
       } else {
         const dot = ms < 300 ? "🟢" : ms < 800 ? "🟡" : "🟠";
-        resolve({ name, ok: true, ms, text: `${dot} ${name} ${ms}ms` });
+        resolve({ name, ok: true, ms, text: `${dot}${name} ${ms}ms` });
       }
     });
   });
@@ -33,8 +33,8 @@ function probe(name, url, timeout = 4) {
   const args = parseArgs(typeof $argument !== "undefined" ? $argument : "");
   const targets = [
     ["Google", "https://www.google.com/generate_204"],
-    ["YouTube", "https://www.youtube.com/generate_204"],
-    ["ChatGPT", "https://chatgpt.com/cdn-cgi/trace"],
+    ["YT", "https://www.youtube.com/generate_204"],
+    ["GPT", "https://chatgpt.com/cdn-cgi/trace"],
     ["Claude", "https://claude.ai/cdn-cgi/trace"],
     ["Gemini", "https://gemini.google.com/"],
     ["GitHub", "https://github.com/robots.txt"],
@@ -51,7 +51,7 @@ function probe(name, url, timeout = 4) {
   for (let i = 0; i < results.length; i += 2) {
     const left = results[i].text;
     const right = results[i + 1] ? results[i + 1].text : "";
-    lines.push(right ? `${left}   ${right}` : left);
+    lines.push(right ? `${left} · ${right}` : left);
   }
 
   const color =
