@@ -1,0 +1,10 @@
+#!name=Carson 外链直跳与追踪清理
+#!desc=知乎/微博/CSDN/掘金/少数派外链中转页自动解码直跳并清理 utm/spm 追踪参数，零杂质轻量版
+#!system=ios
+#!category=Carson
+
+[Script]
+CarsonURLRedirect = type=http-request,pattern=^https?:\/\/(link\.zhihu\.com\/\?|weibo\.cn\/sinaurl\?|link\.csdn\.net\/\?|link\.juejin\.cn\/\?|sspai\.com\/link\?),script-path=https://raw.githubusercontent.com/cansome5/shadowrokect/main/scripts/url-clean-redirect.js
+
+[MITM]
+hostname = %APPEND% link.zhihu.com, weibo.cn, link.csdn.net, link.juejin.cn, sspai.com
