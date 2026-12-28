@@ -1,7 +1,6 @@
-#!name=轻量去广告 (Sukka 纯域名层)
-#!desc=基于 Sukka (ruleset.skk.moe) 官方纯域名去广告与防跟踪规则，不开 MitM 拆包、低误杀、几乎零耗电、上游自动更新。随时可一键关闭。
+#!name=轻量去广告 (MetaCubeX 纯域名层)
+#!desc=基于 MetaCubeX 官方每日更新的纯域名去广告与防跟踪规则（约 28KB 极轻，与主配置同源 100% 稳定加载），不开 MitM 拆包、几乎零耗电，随时可一键关闭。
 #!category=Carson
 
 [Rule]
-DOMAIN-SET,https://ruleset.skk.moe/List/domainset/reject.conf,REJECT
-RULE-SET,https://ruleset.skk.moe/List/non_ip/reject.conf,REJECT
+RULE-SET,https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/category-ads-all.list,REJECT-DROP
