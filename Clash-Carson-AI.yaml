@@ -111,12 +111,12 @@ proxy-groups:
 - name: "ChatGPT"
   type: select
   proxies:
+  - "\U0001F1FA\U0001F1F8 美国节点"
   - "Selected IP"
   - "Default Route"
   - "\U0001F1F8\U0001F1EC 新加坡节点"
   - "\U0001F1EF\U0001F1F5 日本节点"
   - "\U0001F1E8\U0001F1F3 台湾节点"
-  - "\U0001F1FA\U0001F1F8 美国节点"
   - "\U0001F1ED\U0001F1F0 香港节点"
   - "\U0001F1F0\U0001F1F7 韩国节点"
   - "\U0001F1EC\U0001F1E7 英国节点"
